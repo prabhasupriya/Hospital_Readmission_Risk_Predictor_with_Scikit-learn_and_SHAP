@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  # Run EDA pipeline
+  eda:
+    build: .
+    command: python eda_script.py
+    volumes:
+      - ./outputs:/app/outputs
+      - ./diabetic_data.csv:/app/diabetic_data.csv
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MPLBACKEND=Agg
+    env_file:
+      - .env
+
+  # Run full modelling pipeline (produces all required outputs)
+  modelling:
+    build: .
+    command: python modelling_script.py
+    volumes:
+      - ./outputs:/app/outputs
+      - ./diabetic_data.csv:/app/diabetic_data.csv
+      - ./pipeline.pkl:/app/pipeline.pkl
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MPLBACKEND=Agg
+    env_file:
+      - .env
+
+  # Run full pipeline: EDA then modelling
+  pipeline:
+    build: .
+    command: >
+      sh -c "python eda_script.py && python modelling_script.py"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./diabetic_data.csv:/app/diabetic_data.csv
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MPLBACKEND=Agg
+    env_file:
+      - .env
+
+  # Jupyter notebook server
+  notebook:
+    build: .
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
+      - ./outputs:/app/outputs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - JUPYTER_ENABLE_LAB=yes
+    env_file:
+      - .env

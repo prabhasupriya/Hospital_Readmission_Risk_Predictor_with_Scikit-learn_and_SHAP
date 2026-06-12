@@ -1,0 +1,49 @@
+# ==========================================
+# 1. Virtual Environments (Python)
+# ==========================================
+venvv/
+venv/
+ENV/
+env/
+.venv/
+
+# ==========================================
+# 2. Large Data Files & Machine Learning Models
+# ==========================================
+
+*.tsv
+*.xlsx
+*.pkl
+*.pickle
+*.h5
+*.joblib
+# Specifically ignore the dataset if named anything else
+diabetic_data.csv
+
+# ==========================================
+# 3. Python Cache and Compiled Files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ==========================================
+# 4. Operating System Files
+# ==========================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# ==========================================
+# 5. IDEs and Editors Configuration
+# ==========================================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

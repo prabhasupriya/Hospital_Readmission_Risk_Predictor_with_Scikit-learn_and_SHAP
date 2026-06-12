@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoint
+
+# Environment variables (keep .env.example, not .env)
+.env
+
+# Model artifacts (large files – generate via pipeline)
+# Uncomment if you don't want to commit these:
+# pipeline.pkl
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data (large raw files)
+# diabetic_data.csv  # Uncomment if using real UCI data
